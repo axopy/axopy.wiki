@@ -8,7 +8,7 @@ Here are the components (classes, modules) that can be worked on and tested some
 
 ### \_\_\_\_Backend
 
-Specific class which implements the graphical interface of an experiment. In the Qt implementation (e.g. `QtBackend`), it is a QMainWindow with each experimental task represented as a tab. Provides a nice interface for the `Experiment` class to use as it's graphical representation.
+Specific class which implements the graphical interface of an experiment. In the Qt implementation (e.g. `QtBackend`), it is a QMainWindow with each experimental task represented as a tab. Provides a nice interface for the `Experiment` class to use as it's graphical representation. Also provides a mechanism for switching from task to task and starting/pausing tasks.
 
 ### Experiment
 
