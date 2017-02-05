@@ -10,6 +10,8 @@ Here are the components (classes, modules) that can be worked on and tested some
 
 Specific class which implements the graphical interface of an experiment. In the Qt implementation (e.g. `QtBackend`), it is a QMainWindow with each experimental task represented as a tab. Provides a nice interface for the `Experiment` class to use as it's graphical representation. Also provides a mechanism for switching from task to task and starting/pausing tasks.
 
+**Status**: Qt backend has been worked on a bit. Will benefit from defining the requirements of the `Experiment` class a bit.
+
 ### Experiment
 
 Keeps track of what tasks can be switched to (none while a task is running, when not running based on pre-requisites like subject selection). Manages streams which are persistent for the duration of a session (e.g. storage, input device).
@@ -18,7 +20,7 @@ Keeps track of what tasks can be switched to (none while a task is running, when
 
 Object that is persistent for the entire experimental session. Handles callback setting based on active task.
 
-For hardware input devices, it would be good to have the device running all the time and the `Experiment` switches the callback to the current task, then the base task implementation waits until the second callback to emit data. 
+For hardware input devices, it would be good to have the device running all the time and the `Experiment` switches the callback to the current task, then the base task implementation waits until the second callback to emit data.
 
 ### IODeviceImplementation / IOStreamBackend
 
@@ -30,7 +32,7 @@ For hardware input devices, it would be good to have the device running all the 
 
 - Need some experiment setup (storage layout)
 - Receives messages to save
-- Experimental setup, message documentation, and inter-experiment control (trial manager, etc) determine what and how is saved. 
+- Experimental setup, message documentation, and inter-experiment control (trial manager, etc) determine what and how is saved.
 
 ### Messaging
 
