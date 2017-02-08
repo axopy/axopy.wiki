@@ -32,4 +32,15 @@ This layer is important because it would most likely serve as a nice interface f
 
 ### Top Layer
 
-At the top, there is a layer that is exposed to task implementations. For example, a task declares that it has several kinds of trial data to store: raw electro[...]graphical data, cursor positions, and maybe trial state flags. Each of these have different sampling rates and potentially different underlying data types, so they can't really be effectively stored as a single array. Instead, each of these task outputs go to "nodes" in the storage system. The task/experiment management can point these nodes to the correct locations (e.g. iterate trial number, change task name), but the task simply streams the appropriate data to each node.
+At the top, there is a layer that is exposed to task implementations that works with any middle layer implementation. For example, a task declares that it has several kinds of trial data to store: raw electro[...]graphical data, cursor positions, and maybe trial state flags. Each of these have different sampling rates and potentially different underlying data types, so they can't really be effectively stored as a single array. Instead, each of these task outputs go to "nodes" in the storage system. The task/experiment management can point these nodes to the correct locations (e.g. iterate trial number, change task name), but the task simply streams the appropriate data to each node.
+
+
+## HDF5 Middle Layer
+
+HDF5 files are simply a set of groups and datasets. Groups are analogous to folders and datasets are analogous to files, except all groups and datasets can be given attributes. The attributes make HDF5 files "self-documenting" meaning you can browse a nicely created file without a README.
+
+HDF5 files can be opened with different modes (e.g. 'r', 'r+', 'w', etc.). I think in experiment conditions, 'a' should always be used.
+
+Each group can be either created, gotten, or required. Require creates a group if it doesn't exist and gets if it does. I think this will always be used.
+
+The "nodes" described above can be pretty easily implemented, though one complication is the distinction between what should be a dataset and what should be an attribute. We'll probably at least want tasks to be able to set attributes at the task, run, and trial levels.
