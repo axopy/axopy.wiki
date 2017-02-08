@@ -43,4 +43,4 @@ HDF5 files can be opened with different modes (e.g. 'r', 'r+', 'w', etc.). I thi
 
 Each group can be either created, gotten, or required. Require creates a group if it doesn't exist and gets if it does. I think this will always be used.
 
-The "nodes" described above can be pretty easily implemented, though one complication is the distinction between what should be a dataset and what should be an attribute. We'll probably at least want tasks to be able to set attributes at the task, run, and trial levels.
+The "nodes" described above can be pretty easily implemented, though one complication is the distinction between what should be a dataset and what should be an attribute. We'll probably at least want tasks to be able to set attributes at the task, run, and trial levels. Creating datasets always at the trial level is a bit overkill for "processing" tasks that might aggregate data over a whole run and produce a single model training dataset -- this would be more of a run of the processing task, but it's probably fine to have runs with a single trial. Working around this would probably bring in unnecessary complication.
