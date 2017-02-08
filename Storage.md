@@ -1,0 +1,35 @@
+Data storage is a critical component of running an experiment, and I'd like to get it right™.
+
+A connection to data storage is persistent throughout a session of an experiment. It is then the experiment manager's duty to maintain this connection and provide task implementations the ability to read to and write from storage.
+
+## Layers
+
+### Bottom Layer
+
+At the bottom layer of abstraction, there is the generic code/library allowing for saving data. Examples:
+
+- h5py for managing HDF5 files
+- sqlalchemy for managing a SQL database
+- Python stdlib file IO for a filesystem-based storage scheme
+
+### Middle Layer
+
+A layer above that is (AxoPy) code for using those libraries to support a specific storage scheme for experiments. For h5py or a filesystem example, there would be a class that enforces a specific hierarchical structure like the following and provides a relatively nice interface for browsing it and getting data from it:
+
+```
+participant/
+    task/
+        run/
+            trial/
+                dataset
+                dataset
+                ...
+```
+
+In the SQL case, this middle layer would essentially be the schema(?).
+
+This layer is important because it would most likely serve as a nice interface for data analysis after the experiment is run.
+
+### Top Layer
+
+At the top, there is a layer that is exposed to task implementations. For example, a task declares that it has several kinds of trial data to store: raw electro[...]graphical data, cursor positions, and maybe trial state flags. Each of these have different sampling rates and potentially different underlying data types, so they can't really be effectively stored as a single array. Instead, each of these task outputs go to "nodes" in the storage system. The task/experiment management can point these nodes to the correct locations (e.g. iterate trial number, change task name), but the task simply streams the appropriate data to each node.
