@@ -103,5 +103,8 @@ class SQLStorageStream(StorageStreamBase):
         # call SQLAlchemy
 ```
 
+Tasks need to prepare/start, finish/cleanup, pause, cancel.
+Tasks need to be assigned a run index, getting data from other tasks must also specify run?
+Experiment (not persistent) needs to track sessions?
 
 
