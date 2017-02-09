@@ -64,7 +64,7 @@ class ThisExperiment(Experiment, QTGui, QTMessaging):
     gesture_training_data = TrainngDataSelectionTask()
 
 
-class SQLStorageStream()
+class StorageStreamBase()
     def add_to_experiment(Experiment):
 
         for task in Experiment.task:
@@ -97,6 +97,10 @@ class SQLStorageStream()
             required_data_values[required_data] = self.experiment.get(required_data)
         task.set_required_data(required_data_values)
         self.get_task_table_by_task(task).write(data)
+
+class SQLStorageStream(StorageStreamBase):
+    def create_table():
+        # call SQLAlchemy
 ```
 
 
