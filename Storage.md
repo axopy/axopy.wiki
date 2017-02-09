@@ -44,3 +44,59 @@ HDF5 files can be opened with different modes (e.g. 'r', 'r+', 'w', etc.). I thi
 Each group can be either created, gotten, or required. Require creates a group if it doesn't exist and gets if it does. I think this will always be used.
 
 The "nodes" described above can be pretty easily implemented, though one complication is the distinction between what should be a dataset and what should be an attribute. We'll probably at least want tasks to be able to set attributes at the task, run, and trial levels. Creating datasets always at the trial level is a bit overkill for "processing" tasks that might aggregate data over a whole run and produce a single model training dataset -- this would be more of a run of the processing task, but it's probably fine to have runs with a single trial. Working around this would probably bring in unnecessary complication.
+
+# Psudeocode
+
+```python
+class GestureTAC(RequireParticipantTask):
+    gesture_training_data = require(TrainngDataSelectionTask)
+
+    class TaskStorageData(get_messaging_mixin()):
+        # somehow automatically get required references
+        # also not sure if this get_messaging_mixin actually works
+        some_specific_field = some_specific_type
+
+
+class ThisExperiment(Experiment, QTGui, QTMessaging):
+    emg_stream = EMGStream()
+    storage_stream = SQLStorageStream('./sql_file.sql')
+    participant = ParticipantTask()
+    gesture_training_data = TrainngDataSelectionTask()
+
+
+class SQLStorageStream()
+    def add_to_experiment(Experiment):
+
+        for task in Experiment.task:
+            task_table_columns = []
+            for data in task.TaskStorageData:
+                # "required"  data automatically creates a foreign key or 
+                # something. 
+                task_table_columns.append((data, type))
+            self.add_table(task_table_columns)
+
+            trial_table_columns = []
+            for message in task.messages.get_by_reciever(self):
+                # not sure how to actually get which messages are plumbed into
+                # the StorageStream per task, but assume we can get them
+                for field,field_type in connection:
+                    trial_table_columns.append(field,field_type)
+                    # some better naming scheme, too
+            self.add_table(trial_table_columns)
+
+    def recieve_message_base(task,message):
+        # sample/structure of callback for recieve_message that occurs every
+        # iteration of the trial control loop
+        self.get_trial_table_by_task(task).write(row=message.time, **message.fields)
+
+    def start_task(task):
+        # somehow specify what is written at the start of task, like the 
+        # requirements, and what is written at the nd, like some statistics
+        data = {}
+        for required_data in task.TaskStorageData.required:
+            data[required_data] = self.experiment.get(required_data)
+        self.get_task_table_by_task(task).write(data)
+```
+
+
+
