@@ -92,9 +92,10 @@ class SQLStorageStream()
     def start_task(task):
         # somehow specify what is written at the start of task, like the 
         # requirements, and what is written at the nd, like some statistics
-        data = {}
+        required_data_values = {}
         for required_data in task.TaskStorageData.required:
-            data[required_data] = self.experiment.get(required_data)
+            required_data_values[required_data] = self.experiment.get(required_data)
+        task.set_required_data(required_data_values)
         self.get_task_table_by_task(task).write(data)
 ```
 
